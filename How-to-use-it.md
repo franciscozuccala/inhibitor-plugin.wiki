@@ -1,4 +1,3 @@
-# How to use it
 Once you have configured the plugin, now you can start using it. To do that make sure:
 - You have executed the task configureNexus
 - Nexus has started (You can check the URL http://localhost:8081/nexus/#view-repositories)
