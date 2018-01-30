@@ -2,6 +2,7 @@ Wiki
 ===============
 - [[Home]]
 - [[Tasks]]
+- [[How to use it]]
 - [[Configuration]]
 
 
