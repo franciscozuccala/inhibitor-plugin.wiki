@@ -1,32 +1,36 @@
-# Configuration
-If you want to start Nexus before all dependencies of the project are resolved follow the next steps:
-- Create a folder in your root project (At the same level of the build.gradle) called buildSrc
-- Inside create a build.gradle file.
-- On it configure the inhibitor-plugin. An example of this is:
-```gradle
-buildscript {
-    repositories {
-        maven { url 'https://jitpack.io' }
-    }
-    dependencies {
-        classpath 'com.github.franciscozuccala:inhibitor-plugin:1.0.2'
-    }
-}
+- If you want to execute the start of nexus in every build, add the following line to your build.gradle
+  ```gradle
+  ext.ENABLE_START_NEXUS = true
+  ```
+  this allows starting the nexus without having to execute explicitly the configureNexus and startNexus tasks
 
-apply plugin: 'inhibitor'
+- If you want to start Nexus before all dependencies of the project are resolved, follow the next steps:
+  - Create a folder in your root project (At the same level of the build.gradle) called buildSrc
+  - Inside create a build.gradle file.
+  - On it configure the inhibitor-plugin. An example of this is:
+  ```gradle
+  buildscript {
+      repositories {
+          maven { url 'https://jitpack.io' }
+      }
+      dependencies {
+          classpath 'com.github.franciscozuccala:inhibitor-plugin:1.0.2'
+      }
+  }
 
-ext.ENABLE_START_NEXUS = true
+  apply plugin: 'inhibitor'
 
-configureNexus{
-    nexusRepository = "https://github.com/franciscozuccala/nexus.git"
-    authenticated "franciscozuccala", "mypassword" // In case of being a private repository or need write access
-    nexusBranch = "master" 
-}
+  ext.ENABLE_START_NEXUS = true
 
-saveNexus{
-    nexusRepository = "https://github.com/franciscozuccala/nexus.git"
-    authenticated "franciscozuccala", "mypassword"
-    nexusBranch = "master"
-}
+  configureNexus{
+      nexusRepository = "https://github.com/franciscozuccala/nexus.git"
+      authenticated "franciscozuccala", "mypassword" // In case of being a private repository or need write access
+      nexusBranch = "master" 
+  }
 
-```
+  saveNexus{
+      nexusRepository = "https://github.com/franciscozuccala/nexus.git"
+      authenticated "franciscozuccala", "mypassword"
+      nexusBranch = "master"
+  }
+  ```
