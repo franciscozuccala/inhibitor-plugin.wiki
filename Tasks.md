@@ -1,4 +1,3 @@
-# Tasks
 The inhibitor-plugin has 4 tasks:
 
 ## Configure Nexus Task
