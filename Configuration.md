@@ -7,6 +7,8 @@
 - If you want to start Nexus before all dependencies of the project are resolved, follow the next steps:
   - Create a folder in your root project (At the same level of the build.gradle) called buildSrc
   - Inside create a build.gradle file.
+
+  [[docs/images/buildSrc-example.png]]
   - On it configure the inhibitor-plugin. An example of this is:
   ```gradle
   buildscript {
