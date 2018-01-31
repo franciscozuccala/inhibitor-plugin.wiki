@@ -16,6 +16,21 @@ configureNexus{
 }
 ```
 
+## Configure Local Maven Repository Task
+
+This task can be run using the command ./gradlew configureLocalMavenRepository. This task will configure the folder to use as a maven repository using your repository
+This task needs to be configured in the build.gradle. To do that:
+-  Add the following lines to your build.gradle, after applying the inhibitor-plugin:
+```gradle
+configureLocalMavenRepository{
+    nexusRepository = "https://github.com/username/nexus-repository.git"
+    [authenticated "username", "password or key"] // In case of being a private repository or need write access
+    [nexusBranch = "master"] //By default is master
+    [workspaceDir = "InhibitorWS"] // By default is InhibitorWS. This is the folder where is instaled inhibitor
+    [inhibitorBranch = "master"] // By default is master. This is used to specify a diferent version of inhibitor
+}
+```
+
 ## Save Nexus Task
 
 This task can be run using the command ./gradlew saveNexus. This task will save all changes applied to the Nexus while it was UP
