@@ -1,3 +1,9 @@
+- If you want to configure the maven local repository in every build, add the following line to your build.gradle
+  ```gradle
+  ext.CONFIGURE_LOCAL_MAVEN_REPOSITORY = true
+  ```
+  this allows to get the local maven repository configuration without having to execute explicitly the configureLocalMavenRepository task 
+
 - If you want to execute the start of nexus in every build, add the following line to your build.gradle
   ```gradle
   ext.ENABLE_START_NEXUS = true
@@ -28,11 +34,5 @@
       nexusRepository = "https://github.com/franciscozuccala/nexus.git"
       authenticated "franciscozuccala", "mypassword" // In case of being a private repository or need write access
       nexusBranch = "master" 
-  }
-
-  saveNexus{
-      nexusRepository = "https://github.com/franciscozuccala/nexus.git"
-      authenticated "franciscozuccala", "mypassword"
-      nexusBranch = "master"
   }
   ```
