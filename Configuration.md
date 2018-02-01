@@ -35,4 +35,10 @@
       authenticated "franciscozuccala", "mypassword" // In case of being a private repository or need write access
       nexusBranch = "master" 
   }
+
+  saveNexus{
+      nexusRepository = "https://github.com/franciscozuccala/nexus.git"
+      authenticated "franciscozuccala", "mypassword"
+      nexusBranch = "master"
+  }
   ```
