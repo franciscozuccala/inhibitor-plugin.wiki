@@ -59,7 +59,7 @@
 
   configureLocalMavenRepository{
       nexusRepository = "https://github.com/franciscozuccala/nexus.git"
-      def gitUser = project.hasProperty('GIT_USER') ? project.ext.get('GIT_USER') : System.getenv('IT_USER')
+      def gitUser = project.hasProperty('GIT_USER') ? project.ext.get('GIT_USER') : System.getenv('GIT_USER')
       def gitToken = project.hasProperty('GIT_TOKEN') ? project.ext.get('GIT_TOKEN') : System.getenv('GIT_TOKEN')
       authenticated gitUser, gitToken  
    }
