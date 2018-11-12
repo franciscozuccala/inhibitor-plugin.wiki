@@ -42,3 +42,31 @@
       nexusBranch = "master"
   }
   ```
+  - or: 
+  ```gradle
+  buildscript {
+      repositories {
+          maven { url 'https://jitpack.io' }
+      }
+      dependencies {
+          classpath 'com.github.franciscozuccala:inhibitor-plugin:1.0.2'
+      }
+  }
+
+  apply plugin: 'inhibitor'
+
+  ext. CONFIGURE_LOCAL_MAVEN_REPOSITORY = true
+
+  configureLocalMavenRepository{
+      nexusRepository = "https://github.com/franciscozuccala/nexus.git"
+      def gitUser = project.hasProperty('GIT_USER') ? project.ext.get('GIT_USER') : System.getenv('IT_USER')
+      def gitToken = project.hasProperty('GIT_TOKEN') ? project.ext.get('GIT_TOKEN') : System.getenv('GIT_TOKEN')
+      authenticated gitUser, gitToken  
+   }
+
+  saveNexus{
+      nexusRepository = "https://github.com/franciscozuccala/nexus.git"
+      authenticated "franciscozuccala", "mypassword"
+      nexusBranch = "master"
+  }
+  ```
